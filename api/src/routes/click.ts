@@ -28,7 +28,7 @@ export default async function clickRoutes(server: FastifyInstance) {
           publisherId: publisherId || null,
           ip: request.ip || null,
           userAgent: request.headers['user-agent'] || null,
-          subClickId: sub1 || null,
+          subClickId: rawSub1,
         },
       })
       clickId = click.id
