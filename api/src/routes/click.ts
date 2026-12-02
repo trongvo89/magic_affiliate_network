@@ -10,6 +10,7 @@ export default async function clickRoutes(server: FastifyInstance) {
     // Publisher's own tracker click ID (?click_id= or ?p1=); ignored if it is an unresolved macro like [:click_id].
     const rawSub1 = request.query.click_id ?? request.query.p1
     const sub1 = typeof rawSub1 === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(rawSub1) ? rawSub1 : ''
+    const rawquery = request.url.split('?')[1] ?? ''
 
     const offer = await prisma.offer.findFirst({
       where: { id: offerId, status: 'ACTIVE' },
@@ -28,7 +29,7 @@ export default async function clickRoutes(server: FastifyInstance) {
           publisherId: publisherId || null,
           ip: request.ip || null,
           userAgent: request.headers['user-agent'] || null,
-          subClickId: rawSub1,
+          subClickId: rawquery,
         },
       })
       clickId = click.id
