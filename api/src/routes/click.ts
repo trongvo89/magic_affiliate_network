@@ -31,6 +31,7 @@ export default async function clickRoutes(server: FastifyInstance) {
         },
       })
       clickId = click.id
+      if (rawSub1 !== undefined) request.log.info({ clickId, offerId: offer.id, publisherId, subClickId: rawSub1 }, '[click] sub click ID')
     } catch (err) {
       console.error('[click] failed to log click:', err)
     }
