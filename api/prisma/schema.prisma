@@ -129,10 +129,12 @@ model Click {
   publisher   User?    @relation(fields: [publisherId], references: [id])
   ip          String?
   userAgent   String?
+  subClickId  String?  // third-party click ID passed via ?click_id= or ?p1=
   clickedAt   DateTime @default(now())
 
   @@index([offerId, clickedAt(sort: Desc)])
   @@index([publisherId, clickedAt(sort: Desc)])
+  @@index([subClickId])
 }
 
 // ─── Finance Module ───────────────────────────────────────────────────────────
